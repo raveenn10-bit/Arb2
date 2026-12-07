@@ -16,7 +16,7 @@ const csp = [
   "font-src 'self' data:",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" + (isDev ? " ws: wss:" : ""),
   "frame-src https://www.google.com https://maps.google.com",
-  "media-src 'self'",
+  "media-src 'self' https://assets.mixkit.co", // free-licence background clips (Mixkit)
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
