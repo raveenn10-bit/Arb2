@@ -34,6 +34,12 @@ import { BgVideo, KineticText, ScrambleEyebrow, ScrollTextReveal, Stagger } from
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Story images are pre-sized copies in /images/story (≤1280px, even dimensions, WebP) served as static
+ * files (unoptimized) so they never depend on on-demand image optimisation.
+ */
+const st = (path: string) => `/images/story/${path.split("/").pop()!.replace(/\.(webp|jpe?g|png)$/i, "")}.webp`;
+
 /* Free-licence stock clips (Mixkit Stock Video Free License, commercial use permitted) */
 export const VIDEOS = {
   plantSunset: "https://assets.mixkit.co/videos/4361/4361-720.mp4",
@@ -97,7 +103,7 @@ export function StatsCard({ stats }: { stats: { value: string; label: string; ic
 export function StoryIntro() {
   return (
     <section id="chapter-story" aria-label="Our story" className="relative overflow-hidden bg-navy-950 py-24 text-white lg:py-36">
-      <BgVideo src={VIDEOS.plantTowers} poster="/images/hero/uae-industrial-hero.webp" className="opacity-20" />
+      <BgVideo src={VIDEOS.plantTowers} poster="/images/story/uae-industrial-hero.webp" className="opacity-20" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-navy-950 via-navy-950/80 to-navy-950" />
       <div className="container-wide relative">
         <div className="max-w-5xl">
@@ -132,7 +138,7 @@ export function PeopleChapter() {
   }, []);
   return (
     <section ref={root} id="chapter-people" aria-labelledby="people-h" className="relative overflow-hidden border-t border-white/10 bg-navy-900 py-24 text-white">
-      <BgVideo src={VIDEOS.welderAtHeight} poster="/images/team/pak-arab-crew-lineup.webp" className="opacity-[0.18]" />
+      <BgVideo src={VIDEOS.welderAtHeight} poster="/images/story/pak-arab-crew-lineup.webp" className="opacity-[0.18]" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-navy-900 via-navy-900/75 to-navy-900" />
       <div className="container-wide relative">
         <div className="text-center">
@@ -154,7 +160,7 @@ export function PeopleChapter() {
                     center ? "aspect-[4/3] border-brand-light/40 sm:aspect-[3/4]" : "aspect-[4/3] border-white/15 sm:aspect-[3/3.6]"
                   }`}
                 >
-                  <Image src={p.image} alt={p.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  <Image unoptimized src={st(p.image)} alt={p.alt} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent" />
                   <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-brand">
                     <Icon className="h-6 w-6" aria-hidden="true" />
@@ -260,7 +266,8 @@ export function ServicesPinned() {
                 {SERVICES.map((s, i) => (
                   <Image
                     key={s.slug}
-                    src={s.image}
+                    unoptimized
+                    src={st(s.image)}
                     alt={i === idx ? s.imageAlt : ""}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
@@ -323,7 +330,7 @@ export function IndustriesHorizontal() {
               key={ind.id}
               className="group relative flex h-[26rem] w-[18.5rem] shrink-0 flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-navy-800 p-6 sm:w-[26rem] lg:h-[29rem] lg:w-[33rem]"
             >
-              <Image src={ind.image} alt={ind.title} fill sizes="(max-width: 640px) 80vw, 33rem" className="object-cover opacity-60 transition-transform duration-1000 group-hover:scale-105" />
+              <Image unoptimized src={st(ind.image)} alt={ind.title} fill sizes="(max-width: 640px) 80vw, 33rem" className="object-cover opacity-60 transition-transform duration-1000 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/55 to-transparent" />
               <span className="absolute right-6 top-5 font-display text-5xl font-extrabold text-white/15">{String(i + 1).padStart(2, "0")}</span>
               <div className="relative">
@@ -405,7 +412,7 @@ export function MobilisationSteps() {
                 return (
                   <li key={s.title} className="overflow-hidden rounded-2xl border border-line bg-white">
                     <div className="relative aspect-[16/9]">
-                      <Image src={s.image} alt="" fill sizes="100vw" className="object-cover" />
+                      <Image unoptimized src={st(s.image)} alt="" fill sizes="100vw" className="object-cover" />
                       <span className="absolute left-4 top-4 rounded-lg bg-navy-950/80 px-2.5 py-1 text-xs font-bold text-white">Step {String(i + 1).padStart(2, "0")}</span>
                     </div>
                     <div className="p-5">
@@ -430,7 +437,8 @@ export function MobilisationSteps() {
               {STEPS.map((s, i) => (
                 <Image
                   key={s.title}
-                  src={s.image}
+                  unoptimized
+                  src={st(s.image)}
                   alt={i === step ? s.title : ""}
                   fill
                   sizes="58vw"
@@ -467,7 +475,7 @@ export function WhyBento() {
             if (i === 0)
               return (
                 <article key={it.title} data-stagger className="group relative overflow-hidden rounded-3xl bg-navy-900 p-7 text-white sm:col-span-2 lg:row-span-2">
-                  <Image src="/images/team/pak-arab-crew-lineup.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover opacity-35 transition-transform duration-1000 group-hover:scale-105" />
+                  <Image unoptimized src="/images/story/pak-arab-crew-lineup.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover opacity-35 transition-transform duration-1000 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
                   <div className="relative flex h-full flex-col justify-end">
                     <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md">
@@ -513,7 +521,7 @@ export function SafetyChapter() {
       <div className="container-wide grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <div ref={img} className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
-            <Image src="/images/services/quality-hse-inspection.webp" alt="HSE officer and quality engineer inspecting site compliance" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            <Image unoptimized src="/images/story/quality-hse-inspection.webp" alt="HSE officer and quality engineer inspecting site compliance" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
             <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-white/15 bg-navy-950/80 px-4 py-3 backdrop-blur-md">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -562,7 +570,7 @@ export function ClosingScene() {
   return (
     <section ref={root} id="chapter-partner" aria-labelledby="partner-h" className="relative flex min-h-[85svh] items-center overflow-hidden bg-navy-950 text-white">
       <div data-bg className="absolute -inset-6">
-        <BgVideo src={VIDEOS.plantSunset} poster="/images/hero/hero-desktop-crew-blue.webp" className="opacity-45" />
+        <BgVideo src={VIDEOS.plantSunset} poster="/images/story/hero-desktop-crew-blue.webp" className="opacity-45" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/50" />
       <div className="container-wide relative py-24 text-center">
