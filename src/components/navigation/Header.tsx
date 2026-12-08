@@ -78,12 +78,9 @@ export function Header() {
   return (
     <header className={`site-header sticky top-0 z-50 w-full ${!scrolled && !mobileOpen ? "header-dark" : ""}`}>
       {/* Main Navigation Bar */}
-      {/* full-width dark bar at the top; floats as a rounded white pill once scrolled (transform only → no layout shift) */}
       <div
-        className={`bg-white/95 backdrop-blur-md border-line transition-[margin,border-radius,transform,box-shadow,background-color] duration-300 ease-out ${
-          scrolled && !mobileOpen
-            ? "mx-3 lg:mx-6 translate-y-3 rounded-2xl border shadow-[0_12px_40px_-12px_rgba(14,17,22,0.35)]"
-            : "mx-0 border-b"
+        className={`w-full bg-white/95 backdrop-blur-md border-b border-line ${
+          scrolled ? "shadow-md" : ""
         }`}
       >
         <div className="container-wide flex h-16 lg:h-[4.625rem] items-center justify-between gap-4">

@@ -6,22 +6,22 @@
    official brand red for actions and emphasis.
    ------------------------------------------------------------------ */
 @theme {
-  --color-brand: #7a1426;          /* deep maroon */
-  --color-brand-dark: #5c0e1c;
-  /* Light maroon for text on dark ink backgrounds (≥5.8:1 on all ink shades) */
-  --color-brand-light: #d8a1a9;
-  --color-navy-950: #0e1116;       /* ink */
-  --color-navy-900: #14181f;
-  --color-navy-800: #1d222b;
-  --color-navy-700: #2c323b;
-  --color-industrial: #7a1426;
-  --color-industrial-light: #f5e8ea;
+  --color-brand: #d40820;
+  --color-brand-dark: #a40e21;
+  /* Brand red for text on navy backgrounds (≥5:1 contrast on all navy shades) */
+  --color-brand-light: #ff6f79;
+  --color-navy-950: #071526;
+  --color-navy-900: #0b1f33;
+  --color-navy-800: #132e4c;
+  --color-navy-700: #1b3d63;
+  --color-industrial: #1f5fa8;
+  --color-industrial-light: #e8f0fa;
   --color-amber: #f2a900;
-  --color-mist: #f4f2ef;
-  --color-line: #e4e0da;
-  --color-line-strong: #d2ccc4;
-  --color-slate: #5b6470;
-  --color-steel: #9ba3ae;
+  --color-mist: #f4f6f9;
+  --color-line: #e3e7ee;
+  --color-line-strong: #cfd6e0;
+  --color-slate: #5a6677;
+  --color-steel: #9aa5b4;
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #128c7e;
 
@@ -32,15 +32,15 @@
 }
 
 :root {
-  --brand-red: #7a1426;
-  --brand-red-deep: #5c0e1c;
-  --industrial-black: #14181f;
-  --dark-charcoal: #1d222b;
+  --brand-red: #d40820;
+  --brand-red-deep: #a40e21;
+  --industrial-black: #0b1f33;
+  --dark-charcoal: #132e4c;
   --bg-white: #ffffff;
-  --bg-light: #f4f2ef;
-  --text-primary: #14181f;
-  --text-secondary: #5b6470;
-  --border-subtle: #e4e0da;
+  --bg-light: #f4f6f9;
+  --text-primary: #0b1f33;
+  --text-secondary: #5a6677;
+  --border-subtle: #e3e7ee;
   --whatsapp-green: #25d366;
 }
 
@@ -237,7 +237,7 @@ a:hover svg.lucide-arrow-up-right {
 .logo-on-light, .logo-on-dark { transition: opacity 0.35s ease; }
 .logo-on-dark { opacity: 0; }
 
-.site-header.header-dark > div { background-color: rgb(20 24 31 / 0.96); border-color: rgb(255 255 255 / 0.08); }
+.site-header.header-dark > div { background-color: rgb(11 31 51 / 0.97); border-color: rgb(255 255 255 / 0.08); }
 .site-header.header-dark .text-navy-900 { color: #fff; }
 .site-header.header-dark .text-slate { color: rgb(255 255 255 / 0.65); }
 .site-header.header-dark nav a:not(.bg-brand), .site-header.header-dark nav button { color: rgb(255 255 255 / 0.85); }
@@ -245,7 +245,7 @@ a:hover svg.lucide-arrow-up-right {
 .site-header.header-dark nav .bg-mist, .site-header.header-dark nav [aria-current="page"] { background-color: rgb(255 255 255 / 0.08); color: #fff; }
 .site-header.header-dark .border-line { border-color: rgb(255 255 255 / 0.15); }
 .site-header.header-dark .hover\:bg-mist:hover { background-color: rgb(255 255 255 / 0.08); }
-.site-header.header-dark .bg-white { background-color: #1d222b; }
+.site-header.header-dark .bg-white { background-color: #0f1a2b; }
 .site-header.header-dark .logo-on-light { opacity: 0; }
 .site-header.header-dark .logo-on-dark { opacity: 1; }
 
@@ -266,24 +266,14 @@ a:hover svg.lucide-arrow-up-right {
 }
 
 /* ── Glow button (footer CTA) ── */
-/* flat, professional: no glow / shine */
-.btn-glow { box-shadow: none; }
+.btn-glow { box-shadow: 0 10px 40px -10px rgb(212 8 32 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.15); }
+.btn-glow:hover { box-shadow: 0 14px 50px -8px rgb(212 8 32 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.2); }
 
 /* ── Footer: big red logo-mark watermark ── */
 .footer-watermark {
-  background: linear-gradient(160deg, rgb(122 20 38 / 0.85) 0%, rgb(92 14 28 / 0.5) 50%, rgb(92 14 28 / 0.06) 95%);
+  background: linear-gradient(160deg, rgb(212 8 32 / 0.7) 0%, rgb(164 14 33 / 0.4) 50%, rgb(164 14 33 / 0.06) 95%);
   -webkit-mask: url("/images/brand/pak-arab-mark-white.png") no-repeat center / contain;
   mask: url("/images/brand/pak-arab-mark-white.png") no-repeat center / contain;
   opacity: 0.55;
 }
 @media print { .footer-watermark { display: none; } }
-
-/* maroon text on dark ink surfaces → lighter maroon for legibility */
-:where(.bg-navy-950, .bg-navy-900, .bg-navy-800, .bg-navy-700, footer, .header-dark, .on-dark) .text-brand { color: var(--color-brand-light); }
-
-/* ── Homepage story ── */
-@keyframes tech-in { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
-@keyframes marquee-x { to { transform: translateX(-50%); } }
-.marquee-row { animation: marquee-x 60s linear infinite; }
-.marquee-row:hover { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .marquee-row { animation: none; } }
