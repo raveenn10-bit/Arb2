@@ -5,6 +5,7 @@ import { CLIENTS } from "@/data/clients";
 import { CERTIFICATIONS } from "@/data/certifications";
 import { FAQS } from "@/data/faq";
 import { GUIDES } from "@/data/guides";
+import { LANDING_PAGES } from "@/data/landing-pages";
 
 export const dynamic = "force-static";
 
@@ -36,6 +37,9 @@ export function GET() {
 
 ## Services
 ${SERVICES.map((s) => `- [${s.title}](${d}/services/${s.slug}): ${s.shortDescription}`).join("\n")}
+
+## Manpower supply by industry and location
+${LANDING_PAGES.map((p) => `- [${p.h1}](${d}/${p.slug}): ${p.metaDescription}`).join("\n")}
 
 ## Industries served
 ${INDUSTRIES.map((i) => `- ${i.title} (${i.subtitle})`).join("\n")}

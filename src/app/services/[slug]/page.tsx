@@ -12,10 +12,11 @@ import { SERVICE_FAQS } from "@/data/service-faqs";
 import { GUIDES } from "@/data/guides";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { pageMeta } from "@/lib/page-meta";
+import { LANDING_PAGES } from "@/data/landing-pages";
 
 const SERVICE_SEO: Record<string, { title: string; description: string; keywords: string[] }> = {
   "manpower-supply": {
-    title: "Manpower Supply Company in Abu Dhabi, UAE",
+    title: "Skilled & Unskilled Manpower Supply Services",
     description:
       "Skilled and unskilled manpower supply in Abu Dhabi and all 7 UAE emirates: vetted technicians, tradesmen and labour for short- and long-term industrial projects.",
     keywords: ["manpower supply Abu Dhabi", "manpower supply company UAE", "labour supply UAE"],
@@ -27,19 +28,19 @@ const SERVICE_SEO: Record<string, { title: string; description: string; keywords
     keywords: ["workforce management UAE", "payroll outsourcing manpower", "manpower compliance UAE"],
   },
   "oil-and-gas": {
-    title: "Oil & Gas Manpower Supply in UAE",
+    title: "Oil & Gas Workforce Services: Scope & Support",
     description:
       "ADNOC-compliant, CICPA-eligible oil & gas manpower in the UAE: welders, pipe fitters, riggers, scaffolders and shutdown crews for onshore and offshore sites.",
     keywords: ["oil and gas manpower UAE", "ADNOC manpower supply", "shutdown manpower Abu Dhabi", "offshore manpower UAE"],
   },
   "civil-construction": {
-    title: "Construction Labour Supply in Abu Dhabi, UAE",
+    title: "Civil & Construction Workforce Services",
     description:
       "Civil & construction manpower in the UAE: masons, carpenters, steel fixers, plumbers, HVAC technicians, operators and site support for infrastructure projects.",
     keywords: ["construction labour supply Abu Dhabi", "civil manpower UAE", "construction workers supply UAE"],
   },
   "mechanical-electrical": {
-    title: "Mechanical & Electrical Manpower in UAE",
+    title: "Mechanical & Electrical Workforce Services",
     description:
       "Mechanical & electrical manpower supply in the UAE: fabricators, pipe fitters, industrial electricians, instrument technicians and MEP crews for industrial sites.",
     keywords: ["electrical manpower supply UAE", "mechanical manpower UAE", "MEP manpower Abu Dhabi"],
@@ -199,6 +200,24 @@ export default async function ServiceDetailPage({
                 </ul>
               </div>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Dedicated SEO landing pages for this service (industry + location) */}
+      {LANDING_PAGES.some((p) => p.relatedService === service.slug) && (
+        <section className="py-10 bg-white border-t border-line">
+          <div className="container-wide flex flex-wrap items-center gap-3">
+            <span className="text-sm font-bold text-navy-900">Hiring for a specific trade or location?</span>
+            {LANDING_PAGES.filter((p) => p.relatedService === service.slug).map((p) => (
+              <Link
+                key={p.slug}
+                href={`/${p.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy-900 hover:border-brand hover:text-brand"
+              >
+                {p.h1} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </section>
       )}

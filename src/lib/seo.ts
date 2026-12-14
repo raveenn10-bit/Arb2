@@ -5,6 +5,8 @@ import { FAQS } from "@/data/faq";
 const ORG_ID = `${COMPANY.domain}/#organization`;
 const SITE_ID = `${COMPANY.domain}/#website`;
 
+export const SOCIAL_URLS = Object.values(COMPANY.social).filter((u) => /^https:\/\//.test(u));
+
 const EMIRATES = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"];
 
 const ADDRESS = {
@@ -49,6 +51,7 @@ export function getSiteSchemaGraph() {
         telephone: COMPANY.telephone.display,
         address: ADDRESS,
         hasMap: COMPANY.office.mapsUrl,
+        ...(SOCIAL_URLS.length ? { sameAs: SOCIAL_URLS } : {}),
         areaServed: EMIRATES.map((name) => ({ "@type": "AdministrativeArea", name: `${name}, United Arab Emirates` })),
         knowsAbout: [
           "Manpower supply",
@@ -167,6 +170,26 @@ export function getServiceSchema(title: string, description: string, slug: strin
       "@type": "ServiceChannel",
       servicePhone: { "@type": "ContactPoint", telephone: COMPANY.whatsapp.display },
       serviceUrl: `${COMPANY.domain}/contact`,
+    },
+  };
+}
+
+/** Service schema for an SEO landing page (industry or location). */
+export function getLandingSchema(opts: { name: string; description: string; path: string; serviceType: string; areaServed: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${COMPANY.domain}${opts.path}#service`,
+    name: opts.name,
+    description: opts.description,
+    url: `${COMPANY.domain}${opts.path}`,
+    serviceType: opts.serviceType,
+    provider: { "@id": ORG_ID, "@type": "EmploymentAgency", name: COMPANY.name, url: COMPANY.domain },
+    areaServed: opts.areaServed.map((name) => ({ "@type": "AdministrativeArea", name: `${name}, United Arab Emirates` })),
+    availableChannel: {
+      "@type": "ServiceChannel",
+      servicePhone: { "@type": "ContactPoint", telephone: COMPANY.whatsapp.display },
+      serviceUrl: `${COMPANY.domain}${opts.path}#request-form`,
     },
   };
 }

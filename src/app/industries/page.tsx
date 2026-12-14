@@ -14,6 +14,15 @@ export const metadata: Metadata = pageMeta({
   keywords: ["oil and gas manpower UAE", "MEP manpower supply", "construction labour supply UAE", "offshore manpower UAE"],
 });
 
+// industry card → its dedicated SEO landing page
+const LANDING_BY_INDUSTRY: Record<string, string> = {
+  "oil-gas": "/oil-and-gas-manpower-supply-uae",
+  "civil-construction": "/construction-manpower-supply-uae",
+  "mechanical-engineering": "/mechanical-manpower-supply-uae",
+  "electrical-engineering": "/electrical-manpower-supply-uae",
+  "offshore-operations": "/offshore-manpower-supply-uae",
+};
+
 export default function IndustriesPage() {
   return (
     <>
@@ -57,10 +66,10 @@ export default function IndustriesPage() {
                 </div>
                 <div className="pt-4">
                   <Link
-                    href="/contact"
+                    href={LANDING_BY_INDUSTRY[industry.id] ?? "/contact"}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 hover:text-brand"
                   >
-                    <span>Request Manpower</span>
+                    <span>{LANDING_BY_INDUSTRY[industry.id] ? `${industry.title} Manpower` : "Request Manpower"}</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

@@ -15,12 +15,17 @@ export function VantaNetBackground() {
 
     let vantaEffect: { destroy: () => void } | null = null;
     let cancelled = false;
+    let loading = false;
 
-    async function initVanta() {
+    // three.js + Vanta (~150 kB) load only when this section nears the viewport, and the WebGL loop
+    // is destroyed again when it scrolls away, so it never costs anything during page load.
+    async function start() {
+      if (vantaEffect || loading) return;
+      loading = true;
       try {
         const THREE = await import("three");
         const VANTA = await import("vanta/dist/vanta.net.min");
-        if (cancelled || !el) return;
+        if (cancelled || !el || !visible) return;
         const Net = VANTA.default || VANTA;
         vantaEffect = Net({
           el,
@@ -41,16 +46,31 @@ export function VantaNetBackground() {
         });
       } catch {
         // Static dark industrial fallback remains visible if WebGL is unavailable
+      } finally {
+        loading = false;
       }
     }
 
-    initVanta();
+    function stop() {
+      vantaEffect?.destroy();
+      vantaEffect = null;
+    }
+
+    let visible = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else stop();
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(el);
 
     return () => {
       cancelled = true;
-      if (vantaEffect) {
-        vantaEffect.destroy();
-      }
+      io.disconnect();
+      stop();
     };
   }, []);
 

@@ -39,6 +39,17 @@ export const COMPANY = {
     address: "Office No. 05, M-Floor, Building C-06, Shabiya-12, Mussafah Commercial, P.O. Box 133046, Abu Dhabi, UAE",
     poBox: "133046",
   },
+  /**
+   * Official social profiles. Paste each full profile URL here (leave "" until the client confirms it).
+   * Filled links appear automatically in the footer, the contact page and the Organization schema (sameAs),
+   * which helps Google connect the profiles to this business.
+   */
+  social: {
+    linkedin: "",
+    facebook: "",
+    instagram: "",
+    youtube: "",
+  } as Record<"linkedin" | "facebook" | "instagram" | "youtube", string>,
   developer: {
     name: "Harsh Apex Digital Solutions",
     url: "https://harshapex.com.lk",

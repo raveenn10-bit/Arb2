@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail, MessageCircle, ExternalLink, ShieldCheck, ArrowUp, BadgeCheck, ArrowRight } from "lucide-react";
 import { COMPANY } from "@/data/company";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function Footer() {
   return (
@@ -86,6 +87,8 @@ export function Footer() {
               <MessageCircle className="h-4 w-4" />
               WhatsApp Desk: {COMPANY.whatsapp.display}
             </a>
+
+            <SocialLinks className="pt-1" />
           </div>
 
           {/* Col 2: Quick Links */}
@@ -110,10 +113,13 @@ export function Footer() {
               Core Divisions
             </h2>
             <ul className="space-y-2.5 text-sm text-line-strong">
-              <li><Link href="/services/manpower-supply" className="hover:text-white transition-colors">Manpower Supply Abu Dhabi</Link></li>
-              <li><Link href="/services/oil-and-gas" className="hover:text-white transition-colors">Oil &amp; Gas Manpower</Link></li>
-              <li><Link href="/services/civil-construction" className="hover:text-white transition-colors">Construction Labour Supply</Link></li>
-              <li><Link href="/services/mechanical-electrical" className="hover:text-white transition-colors">Mechanical &amp; Electrical Crews</Link></li>
+              <li><Link href="/manpower-supply-abu-dhabi" className="hover:text-white transition-colors">Manpower Supply Abu Dhabi</Link></li>
+              <li><Link href="/manpower-supply-dubai" className="hover:text-white transition-colors">Manpower Supply Dubai</Link></li>
+              <li><Link href="/oil-and-gas-manpower-supply-uae" className="hover:text-white transition-colors">Oil &amp; Gas Manpower UAE</Link></li>
+              <li><Link href="/offshore-manpower-supply-uae" className="hover:text-white transition-colors">Offshore Manpower UAE</Link></li>
+              <li><Link href="/construction-manpower-supply-uae" className="hover:text-white transition-colors">Construction Labour Supply</Link></li>
+              <li><Link href="/mechanical-manpower-supply-uae" className="hover:text-white transition-colors">Mechanical Manpower</Link></li>
+              <li><Link href="/electrical-manpower-supply-uae" className="hover:text-white transition-colors">Electrical Manpower</Link></li>
               <li><Link href="/services/workforce-support" className="hover:text-white transition-colors">Workforce Support &amp; Payroll</Link></li>
               <li><Link href="/services/travel-transportation" className="hover:text-white transition-colors">Workforce Transportation</Link></li>
             </ul>

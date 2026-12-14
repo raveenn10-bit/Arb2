@@ -73,10 +73,18 @@ export function HeroSection() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
+    // Animate only the layout that is actually shown (mobile or desktop). Animating the hidden
+    // variant made GSAP force display:block measurements on display:none nodes (slow first load).
+    const scope = section.querySelector<HTMLElement>(
+      window.matchMedia("(min-width: 768px)").matches ? '[data-hero-variant="d"]' : '[data-hero-variant="m"]',
+    );
+    if (!scope) return;
+    const q = (sel: string) => Array.from(scope.querySelectorAll<HTMLElement>(sel));
+
     const splits: SplitText[] = [];
     const ctx = gsap.context(() => {
       // Headline: character-by-character masked rise
-      section.querySelectorAll<HTMLElement>(".hero-title").forEach((title) => {
+      q(".hero-title").forEach((title) => {
         const split = SplitText.create(title, {
           type: "words,chars",
           mask: "words",
@@ -97,7 +105,7 @@ export function HeroSection() {
       });
 
       // Kicker labels decode in
-      section.querySelectorAll<HTMLElement>(".hero-kicker").forEach((el) => {
+      q(".hero-kicker").forEach((el) => {
         el.style.minWidth = `${el.offsetWidth}px`;
         gsap.to(el, {
           duration: 1.3,
@@ -112,7 +120,7 @@ export function HeroSection() {
       });
 
       // Desktop supporting content
-      gsap.from(".hero-stagger", {
+      gsap.from(q(".hero-stagger"), {
         y: 28,
         opacity: 0,
         duration: 0.75,
@@ -123,7 +131,7 @@ export function HeroSection() {
       });
 
       // Mobile supporting content
-      gsap.from(".hero-m > *:not(h1)", {
+      gsap.from(q(".hero-m > *:not(h1)"), {
         y: 24,
         opacity: 0,
         duration: 0.7,
@@ -134,7 +142,7 @@ export function HeroSection() {
       });
 
       // Slide-progress pills breathe in
-      gsap.from(".hero-pill", {
+      gsap.from(q(".hero-pill"), {
         scale: 0.6,
         opacity: 0,
         duration: 0.6,
@@ -145,7 +153,7 @@ export function HeroSection() {
       });
 
       // Hero content drifts up & fades as you scroll past
-      gsap.to(".hero-content", {
+      gsap.to(q(".hero-content"), {
         yPercent: -18,
         opacity: 0.2,
         ease: "none",
@@ -198,7 +206,7 @@ export function HeroSection() {
       {/* =========================================================
           MOBILE-ONLY 9:16 VERTICAL HERO DESIGN (md:hidden)
          ========================================================= */}
-      <div className="md:hidden relative w-full aspect-[9/16] max-h-[calc(100svh-4rem)] min-h-[32rem] flex flex-col justify-between overflow-hidden bg-navy-950">
+      <div data-hero-variant="m" className="md:hidden relative w-full aspect-[9/16] max-h-[calc(100svh-4rem)] min-h-[32rem] flex flex-col justify-between overflow-hidden bg-navy-950">
         <div className="absolute inset-0 overflow-hidden">
           <div
             className="flex w-full h-full transition-transform duration-700 ease-out will-change-transform"
@@ -302,7 +310,7 @@ export function HeroSection() {
       {/* =========================================================
           DESKTOP 16:9 WIDESCREEN HERO DESIGN (hidden md:flex)
          ========================================================= */}
-      <div className="hidden md:flex relative min-h-[82vh] items-center">
+      <div data-hero-variant="d" className="hidden md:flex relative min-h-[82vh] items-center">
         <div className="absolute inset-0 overflow-hidden">
           <div
             className="flex w-full h-full transition-transform duration-700 ease-out will-change-transform"

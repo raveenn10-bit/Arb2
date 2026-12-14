@@ -52,12 +52,19 @@ const DURATIONS = ["Short-Term (1–3 Months)", "Medium-Term (3–6 Months)", "L
 const FIELD =
   "w-full min-h-[2.75rem] rounded-md border bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-slate/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40";
 
-export function ManpowerRequestForm() {
+export function ManpowerRequestForm({
+  defaultIndustry,
+  defaultLocation,
+}: { defaultIndustry?: string; defaultLocation?: string } = {}) {
   const uid = useId();
   const reduce = useReducedMotion();
   const roles = useWorkforceSelection();
   const total = totalWorkers(roles);
-  const [form, setForm] = useState<FormState>(INITIAL_STATE);
+  const [form, setForm] = useState<FormState>(() => ({
+    ...INITIAL_STATE,
+    ...(defaultIndustry && INDUSTRIES.includes(defaultIndustry) ? { industry: defaultIndustry } : {}),
+    ...(defaultLocation ? { projectLocation: defaultLocation } : {}),
+  }));
   const [errors, setErrors] = useState<Errors>({});
   const [preview, setPreview] = useState<string | null>(null);
   const [opened, setOpened] = useState(false);

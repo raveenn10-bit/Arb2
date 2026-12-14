@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPANY } from "@/data/company";
 import { SERVICES } from "@/data/services";
 import { GUIDES } from "@/data/guides";
+import { LANDING_PAGES } from "@/data/landing-pages";
 
 const abs = (path: string) => `${COMPANY.domain}${path}`;
 
@@ -57,5 +58,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [abs(g.image)],
   }));
 
-  return [...staticEntries, ...serviceEntries, ...guideEntries];
+  // SEO landing pages (industry + location) — high priority money pages
+  const landingEntries: MetadataRoute.Sitemap = LANDING_PAGES.map((p) => ({
+    url: abs(`/${p.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+    images: [abs(p.image)],
+  }));
+
+  return [...staticEntries, ...landingEntries, ...serviceEntries, ...guideEntries];
 }
